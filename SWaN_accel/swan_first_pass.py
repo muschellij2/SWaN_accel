@@ -8,6 +8,7 @@ from scipy import signal
 from SWaN_accel import config
 from SWaN_accel import utils
 from SWaN_accel import feature_set
+from SWaN_accel import _compat
 
 pd.options.mode.chained_assignment = None  # default='warn'
 
@@ -152,8 +153,8 @@ def estimate_nonwear(df=None, sampling_rate=None, units=None, resample=True,
         # Try backported to PY<37 `importlib_resources`.
         import importlib_resources as pkg_resources
 
-    trainedModel = pickle.load(pkg_resources.open_binary(__package__, config.modelPath))
-    standardScalar = pickle.load(pkg_resources.open_binary(__package__, config.scalePath))
+    trainedModel = _compat.load_model(pkg_resources.open_binary(__package__, config.modelPath))
+    standardScalar = _compat.load_scaler(pkg_resources.open_binary(__package__, config.scalePath))
 
     df, _ = check_units(df, units=units, verbose=verbose)
 

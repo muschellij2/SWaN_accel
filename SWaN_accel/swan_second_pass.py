@@ -592,7 +592,7 @@ def correct_nonwear_predictions(df, last_bout_nonwear=True):
         # l_f_odf.to_csv(outPath, index=False, float_format='%.3f')
 
     oriDF.rename(columns={'PREDICTED_SMOOTH':'PREDICTION'}, inplace=True)
-    oriDF['PREDICTION'].replace({0:'Wear',1:'Sleep',2:'Nonwear'}, inplace=True)
+    oriDF['PREDICTION'] = oriDF['PREDICTION'].replace({0:'Wear',1:'Sleep',2:'Nonwear'})
     return oriDF
 
 
